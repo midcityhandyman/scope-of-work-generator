@@ -20,4 +20,4 @@ jobs:
       - name: Run offline demo
         run: python demo/run_demo.py > demo/output.txt
       - name: Check committed demo output and samples are current
-        run: git diff --exit-code -- demo
+        run: git add -N --ignore-removal demo && git diff --exit-code -- demo

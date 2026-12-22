@@ -38,6 +38,9 @@ def main(argv: list[str] | None = None) -> int:
     except FileNotFoundError:
         print(f"error: intake file not found: {args.intake}", file=sys.stderr)
         return 2
+    except OSError as exc:
+        print(f"error: cannot read intake file: {args.intake} ({exc.strerror})", file=sys.stderr)
+        return 2
     except IntakeError as exc:
         print("error: intake is not valid:", file=sys.stderr)
         for problem in exc.problems:
