@@ -97,7 +97,7 @@ class Intake:
         area = data.get("area_sqft")
         if isinstance(area, bool) or not isinstance(area, (int, float)):
             problems.append("area_sqft must be a number")
-        elif room in AREA_LIMITS:
+        elif isinstance(room, str) and room in AREA_LIMITS:
             low, high = AREA_LIMITS[room]
             if not low <= area <= high:
                 problems.append(f"area_sqft for a {room} must be between {low} and {high}")
@@ -135,6 +135,8 @@ class Intake:
             data = json.loads(Path(path).read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             raise IntakeError([f"{path}: not valid JSON ({exc.msg}, line {exc.lineno})"]) from exc
+        except UnicodeDecodeError as exc:
+            raise IntakeError([f"{path}: not UTF-8 text"]) from exc
         return cls.from_dict(data)
 
     def opt(self, name: str) -> Any:
